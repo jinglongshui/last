@@ -3,9 +3,11 @@
     --primary: #6366f1;
     --primary-hover: #4f46e5;
     --primary-soft: #eef2ff;
+    --accent: #22d3ee;
 
-    --bg-main: #f9fafb;
+    --bg-main: #f4f7ff;
     --bg-surface: #ffffff;
+    --bg-surface-soft: #f8faff;
 
     --text-main: #0f172a;
     --text-muted: #64748b;
@@ -37,7 +39,10 @@
 
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, inherit;
-    background-color: var(--bg-main);
+    background:
+        radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.15), transparent 35%),
+        radial-gradient(circle at 90% 85%, rgba(34, 211, 238, 0.14), transparent 40%),
+        linear-gradient(180deg, #f7f9ff 0%, var(--bg-main) 100%);
     color: var(--text-main);
     min-height: 100vh;
     display: flex;
@@ -50,6 +55,24 @@ body {
 .container {
     max-width: 480px;
     width: 100%;
+}
+
+.brand-mark {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.95rem;
+    margin: 0 auto 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    box-shadow: 0 10px 24px -10px rgba(99, 102, 241, 0.75);
+}
+
+.brand-mark svg {
+    width: 1.25rem;
+    height: 1.25rem;
 }
 
 .header {
@@ -70,12 +93,31 @@ body {
     color: var(--text-muted);
 }
 
+.spots-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.85rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    color: var(--primary);
+    background: linear-gradient(135deg, #eef2ff, #ecfeff);
+    border: 1px solid #dbeafe;
+    box-shadow: 0 8px 20px -16px rgba(79, 70, 229, 0.9);
+}
+
+.spots-badge svg {
+    width: 0.9rem;
+    height: 0.9rem;
+}
+
 .card {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-base);
+    background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-surface-soft) 100%);
+    border: 1px solid #e8eeff;
     border-radius: var(--radius-lg);
     padding: 2rem;
-    box-shadow: var(--shadow-lg);
+    box-shadow: 0 24px 45px -28px rgba(15, 23, 42, 0.35), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
     animation: slideUp 0.4s ease-out;
 }
 
@@ -158,6 +200,44 @@ body {
 
 .btn-primary:active {
     transform: translateY(0);
+}
+
+.btn-secondary {
+    background-color: #eef2ff;
+    color: #4338ca;
+    border: 1px solid #dbe3ff;
+}
+
+.btn-secondary:hover {
+    background-color: #e0e7ff;
+}
+
+.warranty-section {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px dashed #dbe3f5;
+}
+
+.warranty-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.05rem;
+    margin-bottom: 0.85rem;
+}
+
+.warranty-section h3 svg {
+    width: 1rem;
+    height: 1rem;
+    color: var(--primary);
+}
+
+.warranty-help {
+    margin-bottom: 0.95rem;
+}
+
+.warranty-input-group {
+    margin-bottom: 0.95rem;
 }
 
 /* Toast */

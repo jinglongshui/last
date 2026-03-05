@@ -13,12 +13,14 @@
 <body>
     <div class="container">
         <div class="header">
+            <div class="brand-mark">
+                <i data-lucide="sparkles"></i>
+            </div>
             <h1>GPT Team 兑换</h1>
             <p class="subtitle">使用兑换码加入 ChatGPT Team</p>
             {% if remaining_spots is not none %}
-            <div class="spots-badge"
-                style="display: inline-flex; align-items: center; gap: 6px; background: var(--primary-soft); padding: 6px 12px; border-radius: 20px; font-size: 0.875rem; color: var(--primary); margin-top: 10px; border: 1px solid var(--border-base);">
-                <i data-lucide="users" style="width: 14px; height: 14px;"></i> 剩余车位: {{ remaining_spots }}
+            <div class="spots-badge">
+                <i data-lucide="users"></i> 剩余车位: {{ remaining_spots }}
             </div>
             {% endif %}
         </div>
@@ -45,20 +47,19 @@
                 </form>
 
                 <!-- 质保查询区域 -->
-                <div class="warranty-section"
-                    style="margin-top: 40px; padding-top: 30px; border-top: 1px solid var(--border-base);">
-                    <h3 style="font-size: 1.1rem; margin-bottom: 15px; color: var(--text-primary);">
-                        <i data-lucide="shield" style="width: 18px; height: 18px; vertical-align: middle;"></i>
+                <div class="warranty-section">
+                    <h3>
+                        <i data-lucide="shield"></i>
                         质保查询
                     </h3>
-                    <p class="form-help" style="margin-bottom: 15px;">
+                    <p class="form-help warranty-help">
                         如果您使用质保兑换码加入的 Team 被封号，可以在质保期内（一个月）重复使用原兑换码
                     </p>
-                    <div class="form-group" style="margin-bottom: 15px;">
+                    <div class="form-group warranty-input-group">
                         <input type="text" id="warrantyInput" placeholder="请输入原兑换码或邮箱进行查询" class="form-input">
                     </div>
                     <button type="button" class="btn btn-secondary" id="checkWarrantyBtn" onclick="checkWarranty()"
-                        style="width: 100%;">
+                        >
                         <i data-lucide="search"></i> 查询质保状态
                     </button>
                 </div>
